@@ -25,8 +25,17 @@ const rides = [
   },
 ];
 
-export function findAll() {
-  return rides;
+export function findAll({ area, time } = {}) {
+  return rides.filter((ride) => {
+    if (area && ride.area.toLowerCase() !== area.toLowerCase()) {
+      return false;
+    }
+    // HH:MM strings compare in clock order
+    if (time && ride.time < time) {
+      return false;
+    }
+    return true;
+  });
 }
 
 export function findById(id) {
