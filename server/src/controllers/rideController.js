@@ -18,11 +18,6 @@ export function getRides(req, res) {
 
 export function getRideById(req, res) {
   const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id < 1) {
-    return res.status(400).json({ message: 'Ride id must be a positive integer' });
-  }
-
   const ride = rideModel.findById(id);
 
   if (!ride) {
