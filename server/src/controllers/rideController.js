@@ -26,3 +26,26 @@ export function getRideById(req, res) {
 
   res.json(ride);
 }
+
+export function createRide(req, res) {
+  const { driver, area, time, seats } = req.body ?? {};
+
+  if (typeof driver !== 'string' || !driver.trim()) {
+    return res.status(400).json({ message: 'Driver must be a non-empty string' });
+  }
+
+  if (typeof area !== 'string' || !area.trim()) {
+    return res.status(400).json({ message: 'Area must be a non-empty string' });
+  }
+
+  if (typeof time !== 'string' || !TIME_FORMAT.test(time)) {
+    return res.status(400).json({ message: 'Time must be in HH:MM format' });
+  }
+
+  if (!Number.isInteger(seats) || seats < 1 || seats > 8) {
+    return res.status(400).json({ message: 'Seats must be an integer from 1 to 8' });
+  }
+
+  const ride = rideModel.create({ driver: driver.trim(), area: area.trim(), time, seats });
+  res.status(201).json(ride);
+}

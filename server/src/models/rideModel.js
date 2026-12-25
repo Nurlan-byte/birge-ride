@@ -25,6 +25,8 @@ const rides = [
   },
 ];
 
+let nextId = 4;
+
 export function findAll({ area, time } = {}) {
   return rides.filter((ride) => {
     if (area && ride.area.toLowerCase() !== area.toLowerCase()) {
@@ -40,4 +42,11 @@ export function findAll({ area, time } = {}) {
 
 export function findById(id) {
   return rides.find((ride) => ride.id === id);
+}
+
+export function create({ driver, area, time, seats }) {
+  const ride = { id: nextId, driver, area, time, seats, status: 'open' };
+  nextId += 1;
+  rides.push(ride);
+  return ride;
 }
