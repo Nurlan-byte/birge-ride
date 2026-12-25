@@ -50,3 +50,27 @@ export function create({ driver, area, time, seats }) {
   rides.push(ride);
   return ride;
 }
+
+export function update(id, { driver, area, time, seats }) {
+  const ride = findById(id);
+
+  if (!ride) {
+    return undefined;
+  }
+
+  if (driver !== undefined) {
+    ride.driver = driver;
+  }
+  if (area !== undefined) {
+    ride.area = area;
+  }
+  if (time !== undefined) {
+    ride.time = time;
+  }
+  if (seats !== undefined) {
+    ride.seats = seats;
+    ride.status = seats > 0 ? 'open' : 'closed';
+  }
+
+  return ride;
+}
