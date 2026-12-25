@@ -9,7 +9,7 @@ export function getRides(req, res) {
     return res.status(400).json({ message: 'Area must be a single value' });
   }
 
-  if (time !== undefined && !TIME_FORMAT.test(time)) {
+  if (time && !TIME_FORMAT.test(time)) {
     return res.status(400).json({ message: 'Time must be in HH:MM format' });
   }
 
