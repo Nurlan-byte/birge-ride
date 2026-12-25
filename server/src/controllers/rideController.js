@@ -82,3 +82,13 @@ export function updateRide(req, res) {
 
   res.json(ride);
 }
+
+export function deleteRide(req, res) {
+  const id = Number(req.params.id);
+
+  if (!rideModel.remove(id)) {
+    return res.status(404).json({ message: 'Ride not found' });
+  }
+
+  res.status(204).end();
+}
