@@ -1,3 +1,4 @@
+const filterForm = document.querySelector('#filter');
 const ridesBody = document.querySelector('#rides');
 
 function showRides(rides) {
@@ -14,9 +15,15 @@ function showRides(rides) {
 }
 
 async function loadRides() {
-  const response = await fetch('/api/rides');
+  const filter = new URLSearchParams(new FormData(filterForm));
+  const response = await fetch(`/api/rides?${filter}`);
   const rides = await response.json();
   showRides(rides);
 }
+
+filterForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  loadRides();
+});
 
 loadRides();

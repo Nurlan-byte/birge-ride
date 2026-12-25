@@ -11,6 +11,10 @@ main {
   padding: 24px 16px;
 }
 
+form {
+  margin-bottom: 16px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
