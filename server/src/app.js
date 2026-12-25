@@ -1,3 +1,4 @@
+import path from 'node:path';
 import express from 'express';
 import { logger } from './middleware/logger.js';
 import rideRoutes from './routes/rideRoutes.js';
@@ -12,5 +13,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/rides', rideRoutes);
+
+app.use(express.static(path.join(import.meta.dirname, '../../client')));
 
 export default app;
