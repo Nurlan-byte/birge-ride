@@ -1,4 +1,5 @@
 const filterForm = document.querySelector('#filter');
+const createForm = document.querySelector('#create');
 const ridesBody = document.querySelector('#rides');
 
 function showRides(rides) {
@@ -21,9 +22,30 @@ async function loadRides() {
   showRides(rides);
 }
 
+async function createRide() {
+  const ride = Object.fromEntries(new FormData(createForm));
+  ride.seats = Number(ride.seats);
+
+  const response = await fetch('/api/rides', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(ride),
+  });
+
+  if (response.ok) {
+    createForm.reset();
+    loadRides();
+  }
+}
+
 filterForm.addEventListener('submit', (event) => {
   event.preventDefault();
   loadRides();
+});
+
+createForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  createRide();
 });
 
 loadRides();
