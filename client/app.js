@@ -20,7 +20,12 @@ function showRides(rides) {
     const editButton = document.createElement('button');
     editButton.textContent = 'Edit';
     editButton.addEventListener('click', () => openEditForm(ride));
-    row.insertCell().append(editButton);
+
+    const deleteButton = document.createElement('button');
+    deleteButton.textContent = 'Delete';
+    deleteButton.addEventListener('click', () => deleteRide(ride.id));
+
+    row.insertCell().append(editButton, ' ', deleteButton);
   }
 }
 
@@ -68,6 +73,14 @@ async function updateRide() {
 
   if (response.ok) {
     editSection.hidden = true;
+    loadRides();
+  }
+}
+
+async function deleteRide(id) {
+  const response = await fetch(`/api/rides/${id}`, { method: 'DELETE' });
+
+  if (response.ok) {
     loadRides();
   }
 }
