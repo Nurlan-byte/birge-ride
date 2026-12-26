@@ -18,6 +18,10 @@ function showRides(rides) {
     row.insertCell().textContent = ride.seats;
     row.insertCell().textContent = ride.status;
 
+    const bookButton = document.createElement('button');
+    bookButton.textContent = 'Book';
+    bookButton.addEventListener('click', () => bookRide(ride.id));
+
     const editButton = document.createElement('button');
     editButton.textContent = 'Edit';
     editButton.addEventListener('click', () => openEditForm(ride));
@@ -26,7 +30,7 @@ function showRides(rides) {
     deleteButton.textContent = 'Delete';
     deleteButton.addEventListener('click', () => deleteRide(ride.id));
 
-    row.insertCell().append(editButton, ' ', deleteButton);
+    row.insertCell().append(bookButton, ' ', editButton, ' ', deleteButton);
   }
 }
 
@@ -94,6 +98,16 @@ async function updateRide() {
 
 async function deleteRide(id) {
   const response = await fetch(`/api/rides/${id}`, { method: 'DELETE' });
+
+  if (response.ok) {
+    loadRides();
+  } else {
+    showError(response);
+  }
+}
+
+async function bookRide(id) {
+  const response = await fetch(`/api/rides/${id}/book`, { method: 'POST' });
 
   if (response.ok) {
     loadRides();
