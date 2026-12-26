@@ -74,3 +74,14 @@ export function update(id, { driver, area, time, seats }) {
 
   return ride;
 }
+
+export function remove(id) {
+  const index = rides.findIndex((ride) => ride.id === id);
+
+  if (index === -1) {
+    return false;
+  }
+
+  rides.splice(index, 1);
+  return true;
+}
