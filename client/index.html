@@ -25,10 +25,22 @@
           <th>Time</th>
           <th>Free seats</th>
           <th>Status</th>
+          <th></th>
         </tr>
       </thead>
       <tbody id="rides"></tbody>
     </table>
+
+    <section id="edit-section" hidden>
+      <h2>Edit ride</h2>
+      <form id="edit">
+        <label>Driver <input type="text" name="driver" required></label>
+        <label>Area <input type="text" name="area" required></label>
+        <label>Time <input type="time" name="time" required></label>
+        <label>Free seats <input type="number" name="seats" min="0" max="8" required></label>
+        <button type="submit">Save</button>
+      </form>
+    </section>
 
     <h2>Add a ride</h2>
     <form id="create">

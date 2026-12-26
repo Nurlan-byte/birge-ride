@@ -1,6 +1,10 @@
 const filterForm = document.querySelector('#filter');
 const createForm = document.querySelector('#create');
+const editSection = document.querySelector('#edit-section');
+const editForm = document.querySelector('#edit');
 const ridesBody = document.querySelector('#rides');
+
+let editId;
 
 function showRides(rides) {
   ridesBody.replaceChildren();
@@ -12,6 +16,11 @@ function showRides(rides) {
     row.insertCell().textContent = ride.time;
     row.insertCell().textContent = ride.seats;
     row.insertCell().textContent = ride.status;
+
+    const editButton = document.createElement('button');
+    editButton.textContent = 'Edit';
+    editButton.addEventListener('click', () => openEditForm(ride));
+    row.insertCell().append(editButton);
   }
 }
 
@@ -38,6 +47,31 @@ async function createRide() {
   }
 }
 
+function openEditForm(ride) {
+  editId = ride.id;
+  editForm.elements.driver.value = ride.driver;
+  editForm.elements.area.value = ride.area;
+  editForm.elements.time.value = ride.time;
+  editForm.elements.seats.value = ride.seats;
+  editSection.hidden = false;
+}
+
+async function updateRide() {
+  const ride = Object.fromEntries(new FormData(editForm));
+  ride.seats = Number(ride.seats);
+
+  const response = await fetch(`/api/rides/${editId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(ride),
+  });
+
+  if (response.ok) {
+    editSection.hidden = true;
+    loadRides();
+  }
+}
+
 filterForm.addEventListener('submit', (event) => {
   event.preventDefault();
   loadRides();
@@ -46,6 +80,11 @@ filterForm.addEventListener('submit', (event) => {
 createForm.addEventListener('submit', (event) => {
   event.preventDefault();
   createRide();
+});
+
+editForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  updateRide();
 });
 
 loadRides();
