@@ -2,6 +2,7 @@ const filterForm = document.querySelector('#filter');
 const createForm = document.querySelector('#create');
 const editSection = document.querySelector('#edit-section');
 const editForm = document.querySelector('#edit');
+const errorText = document.querySelector('#error');
 const ridesBody = document.querySelector('#rides');
 
 let editId;
@@ -29,11 +30,21 @@ function showRides(rides) {
   }
 }
 
+async function showError(response) {
+  const { message } = await response.json();
+  errorText.textContent = message;
+}
+
 async function loadRides() {
   const filter = new URLSearchParams(new FormData(filterForm));
   const response = await fetch(`/api/rides?${filter}`);
-  const rides = await response.json();
-  showRides(rides);
+
+  if (response.ok) {
+    errorText.textContent = '';
+    showRides(await response.json());
+  } else {
+    showError(response);
+  }
 }
 
 async function createRide() {
@@ -49,6 +60,8 @@ async function createRide() {
   if (response.ok) {
     createForm.reset();
     loadRides();
+  } else {
+    showError(response);
   }
 }
 
@@ -74,6 +87,8 @@ async function updateRide() {
   if (response.ok) {
     editSection.hidden = true;
     loadRides();
+  } else {
+    showError(response);
   }
 }
 
@@ -82,6 +97,8 @@ async function deleteRide(id) {
 
   if (response.ok) {
     loadRides();
+  } else {
+    showError(response);
   }
 }
 
