@@ -15,6 +15,10 @@ form {
   margin-bottom: 16px;
 }
 
+#error {
+  color: #b00020;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
