@@ -92,3 +92,18 @@ export function deleteRide(req, res) {
 
   res.status(204).end();
 }
+
+export function bookRide(req, res) {
+  const id = Number(req.params.id);
+  const ride = rideModel.findById(id);
+
+  if (!ride) {
+    return res.status(404).json({ message: 'Ride not found' });
+  }
+
+  if (ride.seats === 0) {
+    return res.status(400).json({ message: 'No seats left' });
+  }
+
+  res.json(rideModel.update(id, { seats: ride.seats - 1 }));
+}
