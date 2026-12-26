@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import {
+  bookRide,
   createRide,
   deleteRide,
   getRideById,
@@ -15,5 +16,6 @@ router.post('/', createRide);
 router.get('/:id', validateId, getRideById);
 router.patch('/:id', validateId, updateRide);
 router.delete('/:id', validateId, deleteRide);
+router.post('/:id/book', validateId, bookRide);
 
 export default router;
