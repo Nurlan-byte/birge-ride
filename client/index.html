@@ -29,6 +29,15 @@
       </thead>
       <tbody id="rides"></tbody>
     </table>
+
+    <h2>Add a ride</h2>
+    <form id="create">
+      <label>Driver <input type="text" name="driver" required></label>
+      <label>Area <input type="text" name="area" required></label>
+      <label>Time <input type="time" name="time" required></label>
+      <label>Free seats <input type="number" name="seats" min="1" max="8" required></label>
+      <button type="submit">Add</button>
+    </form>
   </main>
 
   <script src="app.js"></script>
